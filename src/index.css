@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+  Colour is information here. The five state colours always mean the same thing:
+    now  = blue,   the step the algorithm is on
+    good = green,  selected or optimal
+    alt  = orange, the other option
+    bad  = red,    does not fit
+    idle = grey,   not reached yet
+  Everything else uses ink, plum and neutral surfaces, so a colour is never just decoration.
+*/
+:root {
+  --page: #f5f4f8;
+  --surface: #ffffff;
+  --sunk: #ebe8f0;
+  --line: #d6d1df;
+  --line-strong: #8f869d;
+  --ink: #231b2e;
+  --soft: #51495f;
+  --faint: #675f75;
+  --plum: #4a2d63;
+  --plum-deep: #38204d;
+  --on-plum: #ffffff;
+  --now: #1d5bd8;
+  --now-tint: #e1ebfe;
+  --good: #126b45;
+  --good-tint: #d9f1e4;
+  --alt: #9c4600;
+  --alt-tint: #fde8d0;
+  --bad: #b32626;
+  --bad-tint: #fbe1df;
+  --idle: #675f75;
+  --idle-tint: #ebe8f0;
+  --on-state: #ffffff;
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --page: #17131e;
+  --surface: #211b2b;
+  --sunk: #2c2538;
+  --line: #40374f;
+  --line-strong: #83779a;
+  --ink: #f1edf6;
+  --soft: #c4bbd1;
+  --faint: #a79db7;
+  --plum: #c8a8e4;
+  --plum-deep: #dcc4f1;
+  --on-plum: #231b2e;
+  --now: #8ab4ff;
+  --now-tint: #1d315a;
+  --good: #74d6a5;
+  --good-tint: #18412f;
+  --alt: #f6b26f;
+  --alt-tint: #4b3014;
+  --bad: #ff9d95;
+  --bad-tint: #552323;
+  --idle: #a79db7;
+  --idle-tint: #2c2538;
+  --on-state: #17131e;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-faint: var(--faint);
+  --color-plum: var(--plum);
+  --color-plum-deep: var(--plum-deep);
+  --color-on-plum: var(--on-plum);
+  --color-now: var(--now);
+  --color-now-tint: var(--now-tint);
+  --color-good: var(--good);
+  --color-good-tint: var(--good-tint);
+  --color-alt: var(--alt);
+  --color-alt-tint: var(--alt-tint);
+  --color-bad: var(--bad);
+  --color-bad-tint: var(--bad-tint);
+  --color-idle: var(--idle);
+  --color-idle-tint: var(--idle-tint);
+  --color-on-state: var(--on-state);
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  button, [role='button'], select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible {
+    outline: 3px solid var(--now);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  h1:focus { outline: none; }
+  input[type='range'] { accent-color: var(--plum); }
+  /* No ligatures: beginners must see <= exactly as they type it. */
+  code, pre, .font-mono { font-variant-ligatures: none; }
+  table { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .prose-block > * + * { margin-top: 0.9rem; }
+  .prose-block { max-width: 66ch; color: var(--soft); }
+  .prose-block strong { color: var(--ink); font-weight: 650; }
+  .field {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 0.4rem 0.6rem;
+    color: var(--ink);
+    width: 100%;
+    min-width: 0;
+  }
+  .field[aria-invalid='true'] { border-color: var(--bad); background: var(--bad-tint); }
+  .tok-kw { color: var(--plum); font-weight: 650; }
+  .tok-num { color: var(--alt); }
+  .tok-fn { color: var(--now); }
+  .tok-com { color: var(--faint); font-style: italic; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

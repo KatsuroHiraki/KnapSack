@@ -1,0 +1,73 @@
+/** `answer` is the index of the correct option. */
+export const QUESTIONS = [
+  {
+    topic: 'Knapsack basics',
+    q: 'What does "0/1" mean in the 0/1 Knapsack Problem?',
+    options: ['Each item is either packed whole or left out', 'The bag can hold zero or one item', 'Every weight must be 0 or 1', 'The answer is always 0 or 1'],
+    answer: 0,
+    why: 'We record 1 for an item that is packed and 0 for one that is left. Items cannot be cut and each can be used once.',
+  },
+  {
+    topic: 'Knapsack basics',
+    q: 'A bag holds 10 kg. Pack A weighs 9 kg and is worth 70. Pack B weighs 11 kg and is worth 95. Pack C weighs 10 kg and is worth 80. Which is best?',
+    options: ['Pack A, because it leaves room to spare', 'Pack B, because it has the highest value', 'Pack C, because it has the highest value among those that fit', 'A and C are equally good'],
+    answer: 2,
+    why: 'Pack B breaks the limit, so its value does not count. Of the two that fit, C is worth more. Using exactly 10 kg is allowed.',
+  },
+  {
+    topic: 'Brute force',
+    q: 'Brute force checks 1,024 combinations for 10 items. How many for 11 items?',
+    options: ['1,025', '1,124', '2,048', '10,240'],
+    answer: 2,
+    why: 'The new item can be in or out of every earlier combination, so the count doubles: 2^11 = 2,048.',
+  },
+  {
+    topic: 'Greedy',
+    q: 'For which problem is choosing by best value per kg always optimal?',
+    options: ['0/1 Knapsack', 'Fractional Knapsack', 'Both', 'Neither'],
+    answer: 1,
+    why: 'When items can be divided, no room is ever wasted, so the best ratio first is optimal. With whole items, it can leave a gap that a different pack would have used.',
+  },
+  {
+    topic: 'Dynamic Programming',
+    q: 'What makes Dynamic Programming faster than plain recursion here?',
+    options: ['It skips items that look unhelpful', 'It stores answers to smaller questions and reuses them', 'It sorts the items first', 'It guesses and then corrects itself'],
+    answer: 1,
+    why: 'The same smaller questions come up many times. Each one is solved once, stored, and looked up afterwards.',
+  },
+  {
+    topic: 'DP table',
+    q: 'What does dp[2][3] tell you?',
+    options: ['The weight of item 2 in a 3 kg bag', 'The best value using exactly 2 items that weigh 3 kg', 'The best value using any of the first 2 items in a 3 kg bag', 'The value of items 2 and 3 together'],
+    answer: 2,
+    why: 'i = 2 is how many items you may choose from, not how many you must take. w = 3 is a limit, not a weight you must reach.',
+  },
+  {
+    topic: 'Recurrence',
+    q: 'In max(dp[i-1][w], value[i] + dp[i-1][w-weight[i]]), what is dp[i-1][w-weight[i]]?',
+    options: ['The best value if the item is left out', 'The best use of the room left after packing the item', 'The weight still available', 'The value of the previous item'],
+    answer: 1,
+    why: 'Packing item i uses weight[i] of the room. What is left is w - weight[i], and this cell holds the best value earlier items can give in that space.',
+  },
+  {
+    topic: 'DP table',
+    q: 'An item weighs 4 kg and is worth 40. Above, dp[i-1][5] = 50 and dp[i-1][1] = 0. What is dp[i][5]?',
+    options: ['40', '50', '90', '54'],
+    answer: 1,
+    why: 'Leaving it gives 50. Taking it gives 40 + dp[i-1][1] = 40 + 0 = 40. The larger is 50.',
+  },
+  {
+    topic: 'Python',
+    q: 'Why does the code use weights[i - 1] and not weights[i]?',
+    options: ['To skip the first item', 'Because the item before it was already packed', 'Because Python lists start at 0 but our items are numbered from 1', 'To avoid negative weights'],
+    answer: 2,
+    why: 'Row 0 means "no items", so item 1 is in row 1. In the Python list, that same item is at position 0.',
+  },
+  {
+    topic: 'Complexity',
+    q: 'You keep the same items but double the bag capacity W. What happens to the work done by the DP table?',
+    options: ['It stays the same', 'It roughly doubles', 'It is squared', 'It grows by one row'],
+    answer: 1,
+    why: 'The time is O(n × W). Twice as many columns means about twice as many cells to fill.',
+  },
+]
